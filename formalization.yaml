@@ -4,28 +4,28 @@ project:
   name: "Structured coordinate systems in Lᵖ(ℝ)"
   description: >-
     For every 1 < p < ∞, we construct a Schauder basis of Lᵖ(ℝ) consisting of
-    translates of a single entire function that is strictly positive on ℝ.
-    The same shifts work over ℝ and ℂ and have growing gaps. A nonempty set
-    P ⊆ (1, ∞) admits a common generator for the complex spaces if and only if
-    inf P > 1. For each ray [s, ∞) or (s, ∞) with s > 1, we find a generator
-    whose integrability exponents and basis exponents both form that ray.
+    translates of a single entire function that is strictly positive on ℝ,
+    and the translates have growing gaps. A nonempty set P ⊆ (1, ∞) admits
+    a common generator if and only if inf P > 1.
 
-    Shifts for a basis of translates can be chosen from every unbounded set
-    exactly when p > 2. For p ≠ 2, the same criterion characterizes the
-    existence of a quasi-greedy basis of translates. Asymptotically monotone
-    bases of translates exist exactly at p = 2. One even entire generator
-    then gives basis constants arbitrarily close to one. For every basis of
-    translates in L²(ℝ), however, the partial sum projections satisfy
+    The shifts for a basis of translates can be chosen from any prescribed
+    unbounded set exactly when p > 2. For p ≠ 2, the same criterion
+    characterizes the existence of a quasi-greedy basis of translates.
+    Asymptotically monotone bases of translates exist exactly at p = 2.
+    In this case, a single even entire generator gives basis constants
+    arbitrarily close to one. For every basis of translates in L²(ℝ),
+    however, the partial sum projections satisfy
     limsup (log(n + 1))²(‖Pₙ‖ − 1) = ∞.
 
-    For 1 < p < ∞, the coefficient functions of a basis of translates cannot
-    themselves be translates of one function. In real Lᵖ(ℝ) and its non-negative
-    cone, generating a basis is comeagre, while admitting a basic enumeration
-    for a fixed countably infinite set of shifts is meagre.
+    We also show that for 1 < p < ∞ the coefficient functions of a basis
+    of translates cannot themselves be translates of a single function.
+    In real Lᵖ(ℝ) and its non-negative cone, generating a basis is comeagre,
+    while admitting a basic enumeration for a fixed countably infinite set
+    of shifts is meagre.
 
-    For 1 ≤ p < ∞, we construct asymptotically monotone bases with non-negative
-    vectors and others with non-negative coefficient functions. In each class
-    the infimum of the basis constant is one and is never attained.
+    Finally, for 1 ≤ p < ∞, we construct asymptotically monotone bases with
+    non-negative vectors and others with non-negative coefficient functions.
+    In each class the infimum of the basis constant is one and is never attained.
   authors:
     - "Daniel Freeman"
     - "Lukas Liehr"
