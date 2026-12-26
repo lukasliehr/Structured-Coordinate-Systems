@@ -24,7 +24,7 @@ project:
     of shifts is meagre.
 
     Finally, for 1 ≤ p < ∞, we construct asymptotically monotone bases with
-    non-negative vectors and others with non-negative coefficient functions.
+    non-negative elements and others with non-negative coefficient functions.
     In each class the infimum of the basis constant is one and is never attained.
   authors:
     - "Daniel Freeman"
