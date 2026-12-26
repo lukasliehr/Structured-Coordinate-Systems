@@ -2,3 +2,8 @@
 .lake/
 *.olean
 *.ilean
+paper.tex
+Results/*.aux
+Results/*.log
+Results/*.out
+Results/*.synctex.gz

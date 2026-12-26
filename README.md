@@ -1,53 +1,52 @@
 # Structured coordinate systems in Lᵖ(ℝ)
 
-This repository contains a Lean 4 formalization of the main results of the paper [*Structured coordinate systems in Lᵖ(ℝ)*](https://arxiv.org/abs/2610.18709) by Daniel Freeman, Lukas Liehr and Mitchell A. Taylor. The Lean project formalizes Theorems 1.1, 1.3 and 1.4 of this paper, which read as follows.
+Lean formalization of the main results of *Structured coordinate systems in Lᵖ(ℝ)* by Daniel Freeman, Lukas Liehr, Thomas Schlumprecht, Thomas Speckhofer and Mitchell A. Taylor.
 
-**Theorem 1.1.** Let $1\leq p<\infty$ and $\varepsilon>0$. There is a non-negative Schauder basis $(f_n)$ of $L^p(\mathbb{R})$ with basis constant $K((f_n))<1+\varepsilon$. Moreover, no non-negative Schauder basis $(g_n)$ of $L^p(\mathbb{R})$ has $K((g_n))=1$.
+[**Read the results**](Results/results.pdf) · [LaTeX source](Results/results.tex) · [**Lean statements**](Showcase.lean) · [**Lean proofs**](Showcase_WithProofs.lean)
 
-**Theorem 1.3.** Let $2\leq p<\infty$. Then there exist a nonzero real-valued function $f\in L^p(\mathbb{R})$ and a sequence of real numbers $(\lambda_n)$ such that $(T_{\lambda_n}f)$ is a Schauder basis of $L^p(\mathbb{R})$ over either scalar field.
+For each $1<p<\infty$, there is a strictly positive entire function whose translates form a Schauder basis of $L^p(\mathbb{R})$. Theorem 1.5 determines when one generator can serve several exponents. The other results describe positivity, the choice of shifts, partial sum projections, coefficient functions and genericity.
 
-**Theorem 1.4.** The Schauder basis of translates $(T_{\lambda_n}f)$ in Theorem 1.3 can be chosen with the following additional regularity and structural properties.
+## Formalized results
 
-(i) If $p=2$, then for every $\varepsilon>0$, the function $f$ and the sequence $(\lambda_n)$ can be chosen such that $f$ extends to an entire function that is real-valued on $\mathbb{R}$ and the basis constant satisfies $K((T_{\lambda_n}f))<1+\varepsilon$.
+The numbers follow the five-author revision of the [earlier paper](https://arxiv.org/abs/2610.18709). Each number links to its statement. Each name links to its proof in namespace `SchauderLp`.
 
-(ii) If $p>2$ and $S\subset\mathbb{R}$ is unbounded, then there exists a sequence $(\lambda_n)\subset S$ and a non-negative function $f\in L^p(\mathbb{R})$ extending to an entire function such that $(T_{\lambda_n}f)$ is a Schauder basis of $L^p(\mathbb{R})$.
+| Statement | Result | Lean proof |
+| --- | --- | --- |
+| [Theorem 1.1](Showcase.lean#L56) | Non-negative asymptotically monotone bases have constants arbitrarily close to one. No non-negative basis is monotone. | [`nonneg_basis`](Showcase_WithProofs.lean#L56) |
+| [Corollary 1.2](Showcase.lean#L75) | The same conclusions hold for bases with positive biorthogonal functionals, including at $p=1$. | [`positive_biorthogonal_basis`](Showcase_WithProofs.lean#L75) |
+| [Theorem 1.3](Showcase.lean#L101) | For every $1<p<\infty$, one strictly positive entire generator and one sequence with growing gaps work over both fields. | [`translate_basis`](Showcase_WithProofs.lean#L101) |
+| [Theorem 1.4](Showcase.lean#L117) | Every unbounded set contains suitable translation parameters exactly when $p>2$. | [`prescribed_shifts`](Showcase_WithProofs.lean#L117) |
+| [Theorem 1.5](Showcase.lean#L148) | A common generator exists for a nonempty set $P$ of exponents exactly when $\inf P>1$. Both open and closed rays are realized exactly. | [`common_generator`](Showcase_WithProofs.lean#L148) |
+| [Theorem 1.6](Showcase.lean#L171) | For $p\ne 2$, a quasi-greedy basis of translates exists exactly when $p>2$. | [`quasi_greedy_iff`](Showcase_WithProofs.lean#L173) |
+| [Theorem 1.7](Showcase.lean#L180) | Asymptotically monotone bases of translates exist exactly at $p=2$. One even entire generator works for every tolerance. | [`asymptotically_monotone_iff`](Showcase_WithProofs.lean#L190) |
+| [Theorem 1.8](Showcase.lean#L198) | For any basis of translates in $L^2$, the logarithmically weighted projection excess has infinite limsup, and every positive power sum diverges. | [`projection_rate`](Showcase_WithProofs.lean#L208) |
+| [Theorem 1.9](Showcase.lean#L211) | The translates and their coefficient functions have opposite pointwise summability laws. The coefficient functions cannot be translates of one function. | [`translate_coefficients`](Showcase_WithProofs.lean#L221) |
+| [Corollary 1.10](Showcase.lean#L262) | The existence of a basis is generic in the real space and its non-negative cone. Prescribing a countably infinite set of shifts gives a meagre set of generators. | [`generic_generators`](Showcase_WithProofs.lean#L272) |
 
-Here, $T_\lambda f=f(\cdot-\lambda)$ is the translation of $f$ by $\lambda$. A basis is non-negative if each of its elements is non-negative almost everywhere, and the basis constant $K$ is the supremum of the norms of the partial sum projections.
+## Reading the Lean files
 
-## Lean entry points
+Start with [Showcase.lean](Showcase.lean). It imports only Mathlib and explains the notation as it appears. The basis vectors start at index zero, so `b.proj N` sums the first $N$ terms. Real and complex bases in Theorems 1.3 and 1.7 share the same generator and the same shifts. Theorem 1.6 leaves the Hilbert case open.
 
-- [Showcase.lean](Showcase.lean): the statements of the theorems above in Lean, together with the definitions needed to read them. It imports only Mathlib and uses `sorry` in place of the proofs.
-- [Showcase_WithProofs.lean](Showcase_WithProofs.lean): the same definitions and statements, with every `sorry` replaced by a proof.
-- [Lean_Code/](Lean_Code): the Lean library that contains the proofs.
-- [comparator.json](comparator.json): Comparator configuration pairing the two Showcase files.
+The proofs use Mathlib's `SchauderBasis`. The equivalence with unique norm-convergent expansions is proved in [UniqueExpansion](Lean_Code/Basis/UniqueExpansion.lean). [Routes](Lean_Code/Update/Routes.lean) connects the proofs to the ten statements.
 
-The declarations in `Showcase.lean` correspond to the paper as follows.
-
-| Paper | `Showcase.lean` |
+| Part of the proof | Entry points |
 | --- | --- |
-| Theorem 1.1 | `nonneg_basis` |
-| Theorem 1.3 | `translate_basis` |
-| Theorem 1.4 (i) | `translate_basis_L2` |
-| Theorem 1.4 (ii) | `translate_basis_nonneg` |
-
-The statements use the structure `SchauderBasis` of Mathlib. This notion agrees with the definition by unique norm-convergent expansions, which is proved in [Lean_Code/Basis/UniqueExpansion.lean](Lean_Code/Basis/UniqueExpansion.lean). The proofs depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
-
-## Repository layout
-
-- `Lean_Code/Main/`: assembly of the theorems from the parts below
-- `Lean_Code/Basis/`: general facts about Schauder bases
-- `Lean_Code/PositiveBiorthogonal/`: non-negative bases of $L^p(\mathbb{R})$ for $1<p<\infty$
-- `Lean_Code/PositiveL1/`: non-negative bases of $L^1(\mathbb{R})$
-- `Lean_Code/SchauderTranslates/`: bases of translates in $L^2(\mathbb{R})$, and in the subfolder `Lp/` tools for $L^p(\mathbb{R})$ used for $p>2$
-- `Lean_Code/PositiveTranslates/`: bases of translates in $L^p(\mathbb{R})$ for $p>2$
+| Positive bases and functionals | [Paired construction](Lean_Code/Update/Paired.lean), [endpoint](Lean_Code/Update/Endpoint.lean) |
+| Generators and shifts | [Lattice](Lean_Code/Update/Lattice.lean), [realization on the line](Lean_Code/Update/Physical.lean), [entire functions](Lean_Code/Update/Entire.lean), [selection](Lean_Code/Update/BaireRay.lean) |
+| Prescribed sets and greedy bases | [Integer obstruction](Lean_Code/Update/Integer.lean), [quasi-greedy results](Lean_Code/Update/ArchiveBridge.lean) |
+| Asymptotic monotonicity | [Rank obstruction](Lean_Code/Update/RankProof.lean), [Hilbert model](Lean_Code/Update/SharpModel.lean), [assembly](Lean_Code/Update/HilbertAssembly.lean) |
+| Projection norms and coefficient functions | [Rate](Lean_Code/Update/Rate.lean), [local divergence](Lean_Code/Update/LocalProof.lean), [duality](Lean_Code/Update/Dual.lean) |
+| Generic generators | [Fixed sets](Lean_Code/Update/Fixed.lean), [category](Lean_Code/Update/Category.lean) |
 
 ## Build
 
-The project uses Lean `v4.33.0` and the version of Mathlib pinned in `lake-manifest.json`. To compile it, run the following commands in the root of the repository.
+The toolchain is [Lean v4.33.0](lean-toolchain). Mathlib is pinned in [lake-manifest.json](lake-manifest.json).
 
 ```bash
 lake exe cache get
 lake build
 ```
 
-The first command downloads the compiled Mathlib library. The second command builds `Lean_Code` and both Showcase files. For `Showcase.lean` it reports four uses of `sorry`, which stand for the omitted proofs.
+The ten `sorry` warnings in [Showcase.lean](Showcase.lean) mark the intentionally omitted proofs. [Showcase_WithProofs.lean](Showcase_WithProofs.lean) supplies all ten proofs. They use only `propext`, `Quot.sound` and `Classical.choice`. [comparator.json](comparator.json) lists the declarations in manuscript order.
+
+The [palomar branch](https://github.com/lukasliehr/Structured-Coordinate-Systems/tree/palomar) provides the corresponding `Challenge.lean` and `Solution.lean` in the Palomar submission layout.

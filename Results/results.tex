@@ -1,0 +1,222 @@
+\documentclass[reqno,a4paper,12pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Structured coordinate systems in Lp(R) -- Formalized results},
+  pdfauthor={Daniel Freeman, Lukas Liehr, Thomas Schlumprecht, Thomas Speckhofer, Mitchell A. Taylor}
+}
+\setlist[enumerate,1]{label=(\roman*),leftmargin=2.2em,itemsep=4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+
+% The blue names link to the public Lean declarations.
+\newcommand{\lean}[2]{%
+  \href{https://github.com/lukasliehr/Structured-Coordinate-Systems/blob/main/Showcase.lean\#L#1}%
+       {\textcolor{blue}{\normalfont\small\texttt{[\detokenize{#2}]}}}}
+\newtheoremstyle{result}{8pt plus 2pt}{8pt plus 2pt}{\itshape}{}%
+  {\bfseries}{.}{.45em}{\thmname{#1}\thmnumber{ #2}\thmnote{ #3}}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+
+\begin{document}
+
+\title[Structured coordinate systems in $L^p(\R)$]%
+  {Structured coordinate systems in $L^p(\R)$\\ Formalized results}
+\author[D.~Freeman]{Daniel Freeman}
+\author[L.~Liehr]{Lukas Liehr}
+\author[Th.~Schlumprecht]{Thomas Schlumprecht}
+\author[T.~Speckhofer]{Thomas Speckhofer}
+\author[M.~A.~Taylor]{Mitchell A. Taylor}
+
+\begin{abstract}
+We state the main results of \emph{Structured coordinate systems in $L^p(\R)$}
+formalized in Lean. The name in blue after each statement number links to the
+corresponding declaration in \texttt{Showcase.lean}.
+\end{abstract}
+
+\maketitle
+\section{Main results}
+
+\subsection*{Basic notions}
+We use Lebesgue measure on $\R$. Unless otherwise stated, the scalar field
+of $L^p(\R)$ is either $\R$ or $\C$. For $1\le p<\infty$, a sequence
+$\cB=(f_n)_{n=1}^{\infty}$ is a \emph{Schauder basis} of $L^p(\R)$ if every
+$f\in L^p(\R)$ has a unique norm-convergent expansion
+\[
+  f=\sum_{n=1}^{\infty}a_n(f)f_n.
+\]
+The bounded linear functionals $a_n$ are the \emph{biorthogonal functionals}.
+With $1/p+1/q=1$, including $q=\infty$ when $p=1$, the \emph{coefficient
+functions} $\gamma_n\in L^q(\R)$ are determined by
+$a_n(f)=\int_{\R}f(x)\gamma_n(x)\,dx$.
+The \emph{partial sum projections} and the \emph{basis constant} are
+\[
+  P_Nf=\sum_{n=1}^N a_n(f)f_n,\qquad K(\cB)=\sup_{N\ge1}\|P_N\|.
+\]
+A basis is \emph{monotone} if $K(\cB)=1$ and \emph{asymptotically monotone}
+if $\|P_N\|\to1$ as $N\to\infty$.
+
+\subsection*{Non-negative Schauder bases}
+A basis is \emph{non-negative} if $f_n\ge0$ almost everywhere for every $n$.
+It has \emph{positive biorthogonal functionals} if $\gamma_n\ge0$ almost
+everywhere for every $n$.
+
+\begin{theorem}[\lean{56}{nonneg_basis}]\label{thm:positive}
+Let $1 \leq p<\infty$ and $\varepsilon>0$. Then there exists an asymptotically monotone
+non-negative Schauder basis $\cB$ of $L^p(\R)$ with $K(\cB)<1+\varepsilon$. Moreover,
+no non-negative Schauder basis of $L^p(\R)$ is monotone.
+\end{theorem}
+
+\begin{corollary}[\lean{75}{positive_biorthogonal_basis}]\label{cor:functionals}
+Let $1 \leq p<\infty$ and $\varepsilon>0$. Then there exists an asymptotically monotone
+Schauder basis $\cB$ of $L^p(\R)$ with positive biorthogonal functionals and
+$K(\cB)<1+\varepsilon$. Moreover, no Schauder basis of $L^p(\R)$ with positive
+biorthogonal functionals is monotone.
+\end{corollary}
+
+\subsection*{Schauder bases of translates}
+For $\lambda\in\R$ write $T_\lambda g(x)=g(x-\lambda)$. A sequence
+$(\lambda_n)_{n=1}^\infty\subseteq\R$ has \emph{growing gaps} if
+\[
+  \lim_{N\to\infty}\ \inf_{\substack{n,m\ge N\\n\ne m}}
+  |\lambda_n-\lambda_m|=\infty.
+\]
+
+\begin{theorem}[\lean{101}{translate_basis}]\label{thm:translates}
+Let $1<p<\infty$. Then there exist an entire function $g$ which is strictly positive on
+$\R$ and satisfies $g|_\R \in L^p(\R)$, and a sequence $(\lambda_n)_{n=1}^\infty
+\subseteq \R$ with growing gaps such that $(T_{\lambda_n}g)_{n=1}^\infty$ is a Schauder
+basis of $L^p(\R)$ over either scalar field.
+\end{theorem}
+
+\newpage
+\begin{theorem}[\lean{117}{prescribed_shifts}]\label{thm:prescribed}
+Let $1<p<\infty$. Then every unbounded subset of $\R$ contains the translation
+parameters of a Schauder basis of translates of $L^p(\R)$ if and only if $p>2$.
+\end{theorem}
+
+\subsection*{A common generator}
+For a measurable function $g:\R\to\C$ set
+\[
+  \cI(g)=\{p\in(1,\infty):g\in L^p(\R)\}.
+\]
+Let $\cB(g)$ be the set of all $p\in(1,\infty)$ for which some sequence
+$(\lambda_n)_{n=1}^{\infty}$ in $\R$ makes $(T_{\lambda_n}g)_{n=1}^{\infty}$
+a Schauder basis of the complex space $L^p(\R)$. For an entire function we
+use its restriction to $\R$ in both definitions.
+
+\begin{theorem}[\lean{148}{common_generator}]\label{thm:common}
+Let $P \subseteq (1,\infty)$ be nonempty. Then there exists a measurable function $g$
+with $P \subseteq \cB(g)$ if and only if $\inf P>1$. Moreover, for every $s>1$ and for
+both $\cD=[s,\infty)$ and $\cD=(s,\infty)$ there exists an entire function $g$ which is
+strictly positive on $\R$, satisfies $g(x) \to 0$ as $|x| \to \infty$, and
+\[
+  \cB(g) = \cI(g) = \cD.
+\]
+For every $p\in\cD$ the translation parameters of the corresponding basis can be chosen
+rational and with growing gaps.
+\end{theorem}
+
+\subsection*{Quasi-greedy bases of translates}
+A finite set $\Gamma\subseteq\N$ is a \emph{greedy set} of $f$ for the basis
+$(f_n)$ if
+\[
+  |a_n(f)|\ge |a_j(f)|\qquad(n\in\Gamma,\ j\notin\Gamma).
+\]
+The basis is \emph{quasi-greedy} if there is a constant $Q$ such that
+\[
+  \left\|\sum_{n\in\Gamma}a_n(f)f_n\right\|_p\le Q\|f\|_p
+\]
+for every $f\in L^p(\R)$ and every greedy set $\Gamma$ of $f$.
+
+\begin{theorem}[\lean{171}{quasi_greedy_iff}]\label{thm:greedy}
+Let $1<p<\infty$ with $p \neq 2$. Then $L^p(\R)$ admits a quasi-greedy Schauder basis
+of translates if and only if $p>2$.
+\end{theorem}
+
+\subsection*{Norms of the partial sum projections}
+
+\begin{theorem}[\lean{180}{asymptotically_monotone_iff}]\label{thm:monotone}
+Let $1<p<\infty$. Then $L^p(\R)$ admits an asymptotically monotone Schauder basis of
+translates if and only if $p=2$. Moreover, there exists an even entire function $g$
+which is strictly positive on $\R$ and has the following property: for every
+$\varepsilon>0$ there exists a sequence $(\lambda_n)_{n=1}^\infty \subseteq \Q$ with
+growing gaps such that $(T_{\lambda_n}g)_{n=1}^\infty$ is an asymptotically monotone
+Schauder basis of $L^2(\R)$ over either scalar field with basis constant less than
+$1+\varepsilon$.
+\end{theorem}
+
+\newpage
+\begin{theorem}[\lean{198}{projection_rate}]\label{thm:rate}
+Let $(P_n)_{n=1}^\infty$ be the partial sum projections of a Schauder basis of
+translates of $L^2(\R)$. Then we have
+\[
+  \limsup_{n\to\infty} \, (\log(n+1))^2 \left( \|P_n\|-1 \right) = \infty
+\]
+as well as
+\[
+  \sum_{n=1}^\infty \left( \|P_n\|-1 \right)^t = \infty, \quad 0<t<\infty.
+\]
+\end{theorem}
+
+\subsection*{Coefficient functions of a basis of translates}
+For a non-negative generator, the coefficient functions are real almost
+everywhere, also over the complex scalar field. For a real function $u$ we write
+\[
+  u^+(x)=\max\{u(x),0\},\qquad u^-(x)=\max\{-u(x),0\}.
+\]
+
+\begin{theorem}[\lean{211}{translate_coefficients}]\label{thm:dual}
+Let $1<p<\infty$ with conjugate exponent $q$ and let $(T_{\lambda_n}g)_{n=1}^\infty$ be
+a Schauder basis of $L^p(\R)$ with coefficient functions $(\gamma_n)_{n=1}^\infty$.
+Then for almost every $x\in\R$ we have
+\[
+  \sum_{n=1}^\infty |T_{\lambda_n}g(x)|^p<\infty, \quad \sum_{n=1}^\infty |\gamma_n(x)|^q = \infty.
+\]
+If $g \geq 0$, then $\sum_n (\gamma_n^+(x))^q = \sum_n (\gamma_n^-(x))^q = \infty$ for
+almost every $x\in\R$, where $\gamma_n^\pm$ denote the positive and the negative part
+of $\gamma_n$. In particular, there exist no $\gamma\in L^q(\R)$ and
+$(\mu_n)_{n=1}^\infty \subseteq \R$ such that $\gamma_n = T_{\mu_n}\gamma$ for all
+$n\in\N$.
+\end{theorem}
+
+\subsection*{Generic generators}
+A \emph{basic sequence} is a Schauder basis of its closed linear span.
+A subset of a complete metric space is \emph{comeagre} if it contains a
+countable intersection of open dense sets. It is \emph{meagre} if its
+complement is comeagre.
+
+\begin{corollary}[\lean{262}{generic_generators}]\label{cor:generic}
+Let $1<p<\infty$ and let $\cX$ be either the real Banach space of all real-valued
+functions in $L^p(\R)$ or its closed subset of all non-negative functions, equipped
+with the metric induced by $\|\cdot\|_p$.
+\begin{enumerate}
+\item The set of all $g\in\cX$ for which there exists a sequence
+  $(\lambda_n)_{n=1}^\infty$ with growing gaps such that
+  $(T_{\lambda_n}g)_{n=1}^\infty$ is a Schauder basis of $L^p(\R)$ is comeagre in
+  $\cX$.
+\item If $\Lambda \subseteq \R$ is countably infinite, then the set of all $g\in\cX$
+  for which some enumeration of $\{T_\lambda g\}_{\lambda\in\Lambda}$ is a basic
+  sequence in $L^p(\R)$ is meagre in $\cX$.
+\item If $p=2$, then the set of all $g\in\cX$ with the following property is comeagre
+  in $\cX$: for every $\varepsilon>0$ there exists a sequence $(\lambda_n)_{n=1}^\infty
+  \subseteq \Q$ with growing gaps such that $(T_{\lambda_n}g)_{n=1}^\infty$ is an
+  asymptotically monotone Schauder basis of $L^2(\R)$ with basis constant less than
+  $1+\varepsilon$.
+\end{enumerate}
+\end{corollary}
+
+\end{document}

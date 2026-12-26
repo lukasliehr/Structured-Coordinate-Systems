@@ -3,16 +3,21 @@
   "solution_module": "Showcase_WithProofs",
   "theorem_names": [
     "SchauderLp.nonneg_basis",
+    "SchauderLp.positive_biorthogonal_basis",
     "SchauderLp.translate_basis",
-    "SchauderLp.translate_basis_L2",
-    "SchauderLp.translate_basis_nonneg"
+    "SchauderLp.prescribed_shifts",
+    "SchauderLp.common_generator",
+    "SchauderLp.quasi_greedy_iff",
+    "SchauderLp.asymptotically_monotone_iff",
+    "SchauderLp.projection_rate",
+    "SchauderLp.translate_coefficients",
+    "SchauderLp.generic_generators"
   ],
-  "definition_names": [
-    "SchauderLp.L",
-    "SchauderLp.IsNonneg",
-    "SchauderLp.IsTranslateBasis",
-    "SchauderLp.ExtendsToEntire"
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
   ],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true
 }
