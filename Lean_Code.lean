@@ -1,21 +1,11 @@
 module
 
-public import Lean_Code.Basis.UniqueExpansion
-public import Lean_Code.Main.NonnegBasis
-public import Lean_Code.Main.Translates
+public import Lean_Code.Update.Routes
 
 /-!
-# Structured coordinate systems in `Lᵖ(ℝ)`: the proof library
+# Structured coordinate systems in Lᵖ(ℝ)
 
-The three imports contain the whole library.
-
-* `Lean_Code.Main.NonnegBasis`: Theorem 1.1 (non-negative Schauder bases of `Lᵖ(ℝ)`,
-  `1 ≤ p < ∞`), from `Lean_Code/PositiveBiorthogonal` (`1 < p < ∞`) and `Lean_Code/PositiveL1`
-  (`p = 1`).
-* `Lean_Code.Main.Translates`: Theorems 1.3 and 1.4 (Schauder bases of translates), from
-  `Lean_Code/SchauderTranslates` (`p = 2`) and `Lean_Code/PositiveTranslates` (`p > 2`).
-* `Lean_Code.Basis.UniqueExpansion`: Mathlib's `SchauderBasis` agrees with the definition by
-  unique norm-convergent expansions.
-
-General facts about Schauder bases are in `Lean_Code/Basis`.
+The proof library exports the ten results through `SCSUpdate.Routes`.
+The public statements and proofs are in `Solution.lean`.
+The earlier constructions remain available through `Lean_Code.Main`.
 -/

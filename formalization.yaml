@@ -1,23 +1,27 @@
-# formalization.yaml v0.4 (https://github.com/mathlib-initiative/formalization.yaml).
-# Only the fields that Palomar requires are filled in.
 version: "v0.4"
 
 project:
   name: "Structured coordinate systems in Lᵖ(ℝ)"
   description: >-
-    Lean 4 formalization of Theorems 1.1, 1.3 and 1.4 of the paper "Structured coordinate systems
-    in Lᵖ(ℝ)" by D. Freeman, L. Liehr and M. A. Taylor (arXiv:2610.18709v2). For every 1 ≤ p < ∞
-    and every ε > 0 there is a Schauder basis of Lᵖ(ℝ) that consists of non-negative functions
-    and has basis constant less than 1 + ε, and no Schauder basis of non-negative functions has
-    basis constant 1. For every 2 ≤ p < ∞ there are a nonzero real-valued function f ∈ Lᵖ(ℝ) and
-    real numbers λₙ such that the translates f(· − λₙ) form a Schauder basis of Lᵖ(ℝ), over the
-    real and over the complex scalars. For p = 2 and every ε > 0, the function f can be chosen
-    such that it extends to an entire function and the basis constant is less than 1 + ε. For
-    p > 2 and every unbounded set S ⊆ ℝ, the function f can be chosen non-negative and such that
-    it extends to an entire function, with all λₙ in S.
+    Theorems and Corollaries 1.1–1.10 of the five-author revision.
+    For 1 ≤ p < ∞ there are asymptotically monotone Schauder bases of Lᵖ(ℝ)
+    with non-negative vectors, and others with positive biorthogonal functionals,
+    with basis constants arbitrarily close to one. Neither class contains a
+    monotone basis. For 1 < p < ∞, translates of a strictly positive entire
+    generator with growing gaps give a basis over both scalar fields. A nonempty
+    set of exponents admits a common generator exactly when its infimum exceeds
+    one. Translation parameters can be chosen from every prescribed unbounded
+    set exactly for p > 2. Away from p = 2, quasi-greedy bases of translates exist
+    exactly for p > 2. Asymptotically monotone bases of translates exist exactly
+    at p = 2, where one even entire generator works for every tolerance.
+    Further results concern the rate of convergence of projection norms,
+    pointwise summability of coefficient functions and Baire category in
+    the real space and its non-negative cone.
   authors:
     - "Daniel Freeman"
     - "Lukas Liehr"
+    - "Thomas Schlumprecht"
+    - "Thomas Speckhofer"
     - "Mitchell A. Taylor"
   license: "Apache-2.0"
   responsible_maintainers:
@@ -25,26 +29,58 @@ project:
 
 classification:
   arxiv: ["math.FA"]
+  msc2020: ["46B15", "46E30", "46B42", "42C15", "41A65"]
 
 sources:
   - title: "Structured coordinate systems in Lᵖ(ℝ)"
-    id: "arXiv:2610.18709v2"
+    type: "paper"
+    authors:
+      - "Daniel Freeman"
+      - "Lukas Liehr"
+      - "Thomas Schlumprecht"
+      - "Thomas Speckhofer"
+      - "Mitchell A. Taylor"
     relationship: "formalizes"
+    note: >-
+      Five-author revision in preparation. Results/results.pdf gives the
+      complete statements and the corresponding Lean names.
+  - title: "Structured coordinate systems in Lᵖ(ℝ)"
+    id: "arXiv:2610.18709v2"
+    type: "paper"
+    authors: ["Daniel Freeman", "Lukas Liehr", "Mitchell A. Taylor"]
+    relationship: "background"
+    note: "Earlier version underlying the original development in this repository."
 
 automation:
   methods:
     - method: "agent"
-      models: ["GPT-6 Astra"]
+      models: ["GPT-6 Astra", "GPT-6.3 Astra"]
       framework: "Codex"
     - method: "agent"
       models: ["Claude Opus 5.5"]
     - method: "agent"
       models: ["claude-fable-5-2"]
       framework: "Claude Code"
+  notes: >-
+    The update builds on the original Lean development and the additional
+    proofs supplied by a coauthor in Lean_Code/ShowcaseProofs. Codex agents
+    prepared the new statements, developed the additional proofs, integrated
+    the earlier constructions and ported the project to the module system.
+    The method list includes the tools reported for the earlier development.
+
+fidelity:
+  divergences: >-
+    The statements follow the five-author revision. Lean indexes vectors from
+    zero and uses b.proj N for the first N terms. Theorem 1.8 therefore uses
+    n + 1 and log(n + 2). Theorem 1.5 uses complex Lᵖ spaces. Theorems 1.3 and
+    1.7 share the shifts across the two scalar fields. The proofs use a uniform
+    lattice construction for the reflexive range and dyadic Haar projections
+    in the Hilbert case. The quasi-greedy assertion excludes p = 2.
 
 review:
-  status: "author-verified"
+  status: "agent-reviewed"
   notes: >-
-    Lukas Liehr compared the definitions and the statements in Challenge.lean with Theorems 1.1,
-    1.3 and 1.4 of the paper. The verification covers the statement file only. The correctness of
-    the proofs rests on the Lean kernel.
+    The revised statements were compared with the ten numbered results in
+    the manuscript and with the self-contained account in Results/results.pdf.
+    The author verification recorded for the earlier submission covered its
+    original statements. No new human review is claimed for this revision.
