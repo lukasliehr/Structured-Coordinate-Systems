@@ -4,28 +4,40 @@ Lean formalization of the main results of *Structured coordinate systems in Lᵖ
 
 [**Read the results**](Results/results.pdf) · [LaTeX source](Results/results.tex) · [**Lean statements**](Challenge.lean) · [**Lean proofs**](Solution.lean)
 
-For each $1<p<\infty$, there is a strictly positive entire function whose translates form a Schauder basis of $L^p(\mathbb{R})$. Theorem 1.5 determines when one generator can serve several exponents. The other results describe positivity, the choice of shifts, partial sum projections, coefficient functions and genericity.
+## Mathematical context
+
+Can translates of one function be ordered to form a Schauder basis of $L^p(\mathbb R)$? This is the basis question in [Odell, Sari, Schlumprecht and Zheng, Problem 4.4](https://arxiv.org/pdf/0906.1162#page=27) and [Freeman, Odell, Schlumprecht and Zsák, Problem 6.1(i)](https://arxiv.org/pdf/1209.4619#page=20). A Schauder basis gives a unique norm-convergent expansion of every function. Theorem 1.3 gives an affirmative answer throughout $1<p<\infty$. Theorem 1.5 determines exactly which sets of exponents can share a generator.
+
+## Sources and scope
+
+The eight theorems and two corollaries below follow the **five-author revision in preparation**. The self-contained [statement sheet](Results/results.pdf) and its [TeX source](Results/results.tex) give the definitions, hypotheses and numbering used here. The blue names in the PDF link to the same statements on the main branch.
+
+The [earlier paper on arXiv](https://arxiv.org/abs/2610.18709v2) (2610.18709v2) is by Daniel Freeman, Lukas Liehr and Mitchell A. Taylor. Its Theorem 1.3 treats $2\le p<\infty$. [Version 1 of the Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-11-23-000021&version=1) compared four Lean declarations from that paper. The present formalization builds on those constructions and uses the revised statements and numbering.
 
 ## Formalized results
 
-The numbers follow the five-author revision of the [earlier paper](https://arxiv.org/abs/2610.18709). Each number links to its statement. Each name links to its proof in namespace `SchauderLp`.
+Each number links to the statement in `Challenge.lean`. Each declaration name links to the corresponding proof in `Solution.lean`. Both use the namespace `SchauderLp`.
 
 | Statement | Result | Lean proof |
 | --- | --- | --- |
-| [Theorem 1.1](Challenge.lean#L67) | Non-negative asymptotically monotone bases have constants arbitrarily close to one. No non-negative basis is monotone. | [`nonneg_basis`](Solution.lean#L60) |
+| [Theorem 1.1](Challenge.lean#L67) | For $1\le p<\infty$, non-negative asymptotically monotone bases can have basis constant arbitrarily close to one. No non-negative basis is monotone. | [`nonneg_basis`](Solution.lean#L60) |
 | [Corollary 1.2](Challenge.lean#L86) | The same conclusions hold for bases with positive biorthogonal functionals, including at $p=1$. | [`positive_biorthogonal_basis`](Solution.lean#L79) |
 | [Theorem 1.3](Challenge.lean#L112) | For every $1<p<\infty$, one strictly positive entire generator and one sequence with growing gaps work over both fields. | [`translate_basis`](Solution.lean#L105) |
-| [Theorem 1.4](Challenge.lean#L128) | Every unbounded set contains suitable translation parameters exactly when $p>2$. | [`prescribed_shifts`](Solution.lean#L121) |
-| [Theorem 1.5](Challenge.lean#L159) | A common generator exists for a nonempty set $P$ of exponents exactly when $\inf P>1$. Both open and closed rays are realized exactly. | [`common_generator`](Solution.lean#L152) |
-| [Theorem 1.6](Challenge.lean#L182) | For $p\ne 2$, a quasi-greedy basis of translates exists exactly when $p>2$. | [`quasi_greedy_iff`](Solution.lean#L177) |
-| [Theorem 1.7](Challenge.lean#L191) | Asymptotically monotone bases of translates exist exactly at $p=2$. One even entire generator works for every tolerance. | [`asymptotically_monotone_iff`](Solution.lean#L194) |
-| [Theorem 1.8](Challenge.lean#L209) | For any basis of translates in $L^2$, the logarithmically weighted projection excess has infinite limsup, and every positive power sum diverges. | [`projection_rate`](Solution.lean#L212) |
-| [Theorem 1.9](Challenge.lean#L222) | The translates and their coefficient functions have opposite pointwise summability laws. The coefficient functions cannot be translates of one function. | [`translate_coefficients`](Solution.lean#L225) |
-| [Corollary 1.10](Challenge.lean#L273) | The existence of a basis is generic in the real space and its non-negative cone. Prescribing a countably infinite set of shifts gives a meagre set of generators. | [`generic_generators`](Solution.lean#L276) |
+| [Theorem 1.4](Challenge.lean#L128) | For $1<p<\infty$, the shifts can be chosen from every unbounded subset of the line if and only if $p>2$. | [`prescribed_shifts`](Solution.lean#L121) |
+| [Theorem 1.5](Challenge.lean#L159) | For nonempty $P\subseteq(1,\infty)$, a common generator exists for the complex spaces if and only if $\inf P>1$. Both $(s,\infty)$ and $[s,\infty)$ are realized exactly for every $s>1$, with rational shifts and growing gaps. | [`common_generator`](Solution.lean#L152) |
+| [Theorem 1.6](Challenge.lean#L182) | For $1<p<\infty$ with $p\ne2$, a quasi-greedy basis of translates exists if and only if $p>2$. | [`quasi_greedy_iff`](Solution.lean#L177) |
+| [Theorem 1.7](Challenge.lean#L191) | For $1<p<\infty$, asymptotically monotone bases of translates exist exactly at $p=2$. At $p=2$, one even entire function, strictly positive on the line, gives bases with basis constant below $1+\varepsilon$ for every $\varepsilon>0$, with rational shifts and growing gaps. | [`asymptotically_monotone_iff`](Solution.lean#L194) |
+| [Theorem 1.8](Challenge.lean#L209) | For every basis of translates in $L^2$, the limsup of $(\log(n+1))^2(\lVert P_n\rVert-1)$ is infinite, and the sum of every positive power of the excess diverges. | [`projection_rate`](Solution.lean#L212) |
+| [Theorem 1.9](Challenge.lean#L222) | For $1<p<\infty$ with conjugate $q$, the translates are pointwise $p$-summable almost everywhere and their coefficient functions fail pointwise $q$-summability almost everywhere. For a non-negative generator the positive and negative parts each give divergence. For arbitrary generators the coefficient functions cannot be translates of one function. | [`translate_coefficients`](Solution.lean#L225) |
+| [Corollary 1.10](Challenge.lean#L273) | For $1<p<\infty$, generating a basis with growing gaps is comeagre in real $L^p$ and its non-negative cone. For a fixed countably infinite set of shifts, admitting a basic enumeration is meagre. At $p=2$ the stronger property with rational shifts, asymptotic monotonicity and arbitrarily small excess in the basis constant is comeagre. | [`generic_generators`](Solution.lean#L276) |
 
 ## Reading the Lean files
 
 Start with [Challenge.lean](Challenge.lean). It imports only Mathlib and explains the notation as it appears. The basis vectors start at index zero, so `b.proj N` sums the first $N$ terms. Real and complex bases in Theorems 1.3 and 1.7 share the same generator and the same shifts. Theorem 1.6 leaves the Hilbert case open.
+
+In Theorem 1.5 the generator may differ between the two rays. Within either ray its integrability exponents and its basis exponents coincide, and the shifts may vary with the exponent. The generator tends to zero at both ends of the line.
+
+In Theorem 1.9 the coefficient pairing is bilinear, including over the complex field. For a non-negative generator the coefficient functions are real almost everywhere by [`Represents.real_of_positive`](Lean_Code/Update/Dual.lean#L76). In Corollary 1.10 the cone carries the relative norm topology.
 
 The proofs use Mathlib's `SchauderBasis`. The equivalence with unique norm-convergent expansions is proved in [UniqueExpansion](Lean_Code/Basis/UniqueExpansion.lean). [Routes](Lean_Code/Update/Routes.lean) connects the proofs to the ten statements.
 

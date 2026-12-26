@@ -3,20 +3,29 @@ version: "v0.4"
 project:
   name: "Structured coordinate systems in Lᵖ(ℝ)"
   description: >-
-    Theorems and Corollaries 1.1–1.10 of the five-author revision.
-    For 1 ≤ p < ∞ there are asymptotically monotone Schauder bases of Lᵖ(ℝ)
-    with non-negative vectors, and others with positive biorthogonal functionals,
-    with basis constants arbitrarily close to one. Neither class contains a
-    monotone basis. For 1 < p < ∞, translates of a strictly positive entire
-    generator with growing gaps give a basis over both scalar fields. A nonempty
-    set of exponents admits a common generator exactly when its infimum exceeds
-    one. Translation parameters can be chosen from every prescribed unbounded
-    set exactly for p > 2. Away from p = 2, quasi-greedy bases of translates exist
-    exactly for p > 2. Asymptotically monotone bases of translates exist exactly
-    at p = 2, where one even entire generator works for every tolerance.
-    Further results concern the rate of convergence of projection norms,
-    pointwise summability of coefficient functions and Baire category in
-    the real space and its non-negative cone.
+    For every 1 < p < ∞, we construct a Schauder basis of Lᵖ(ℝ) consisting of
+    translates of a single entire function that is strictly positive on ℝ.
+    The same shifts work over ℝ and ℂ and have growing gaps. A nonempty set
+    P ⊆ (1, ∞) admits a common generator for the complex spaces if and only if
+    inf P > 1. For each ray [s, ∞) or (s, ∞) with s > 1, we find a generator
+    whose integrability exponents and basis exponents both form that ray.
+
+    Shifts for a basis of translates can be chosen from every unbounded set
+    exactly when p > 2. For p ≠ 2, the same criterion characterizes the
+    existence of a quasi-greedy basis of translates. Asymptotically monotone
+    bases of translates exist exactly at p = 2. One even entire generator
+    then gives basis constants arbitrarily close to one. For every basis of
+    translates in L²(ℝ), however, the partial sum projections satisfy
+    limsup (log(n + 1))²(‖Pₙ‖ − 1) = ∞.
+
+    For 1 < p < ∞, the coefficient functions of a basis of translates cannot
+    themselves be translates of one function. In real Lᵖ(ℝ) and its non-negative
+    cone, generating a basis is comeagre, while admitting a basic enumeration
+    for a fixed countably infinite set of shifts is meagre.
+
+    For 1 ≤ p < ∞, we construct asymptotically monotone bases with non-negative
+    vectors and others with non-negative coefficient functions. In each class
+    the infimum of the basis constant is one and is never attained.
   authors:
     - "Daniel Freeman"
     - "Lukas Liehr"
@@ -40,16 +49,44 @@ sources:
       - "Thomas Schlumprecht"
       - "Thomas Speckhofer"
       - "Mitchell A. Taylor"
+    id: "https://github.com/lukasliehr/Structured-Coordinate-Systems/blob/4a7071c7fd7839d41afd7d6e14416a89308ee56b/Results/results.pdf"
     relationship: "formalizes"
     note: >-
-      Five-author revision in preparation. Results/results.pdf gives the
-      complete statements and the corresponding Lean names.
+      Five-author revision in preparation. Results/results.tex and
+      Results/results.pdf give the complete statements of Theorems 1.1,
+      1.3–1.9 and Corollaries 1.2 and 1.10. The link pins the statement
+      sheet. The full revised manuscript is unpublished.
   - title: "Structured coordinate systems in Lᵖ(ℝ)"
     id: "arXiv:2610.18709v2"
     type: "paper"
     authors: ["Daniel Freeman", "Lukas Liehr", "Mitchell A. Taylor"]
     relationship: "background"
-    note: "Earlier version underlying the original development in this repository."
+    note: >-
+      Earlier three-author version at https://arxiv.org/abs/2610.18709v2.
+      Its Theorem 1.3 covers 2 ≤ p < ∞. The five-author revision treats
+      the full range 1 < p < ∞ and uses the numbering in the statement sheet.
+  - title: "Systems formed by translates of one element in Lₚ(ℝ)"
+    id: "arXiv:0906.1162"
+    type: "paper"
+    authors: ["E. Odell", "B. Sari", "Th. Schlumprecht", "B. Zheng"]
+    relationship: "background"
+    note: "Theorem 1.3 answers the basis question in Problem 4.4."
+  - title: "Unconditional structures of translates for Lₚ(ℝᵈ)"
+    id: "arXiv:1209.4619"
+    type: "paper"
+    authors: ["D. Freeman", "E. Odell", "Th. Schlumprecht", "A. Zsák"]
+    relationship: "background"
+    note: "Problem 6.1(i) asks the basis question for 1 < p < ∞ on the line."
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-23-000021&version=1"
+    relationship: "builds-on"
+    note: >-
+      The first registered version compared four declarations from the
+      three-author paper. This revision reuses the earlier Lean constructions
+      and compares the ten principal statements of the five-author revision.
+      The two earlier refinements of the translate construction remain in
+      Lean_Code/Main/TranslatesL2.lean and Lean_Code/Main/Translates.lean.
 
 automation:
   methods:
@@ -62,25 +99,30 @@ automation:
       models: ["claude-fable-5-2"]
       framework: "Claude Code"
   notes: >-
-    The update builds on the original Lean development and the additional
-    proofs supplied by a coauthor in Lean_Code/ShowcaseProofs. Codex agents
-    prepared the new statements, developed the additional proofs, integrated
-    the earlier constructions and ported the project to the module system.
     The method list includes the tools reported for the earlier development.
+    A coauthor supplied the additional Lean work in Lean_Code/ShowcaseProofs.
+    Codex agents prepared the revised Lean statements and statement sheet,
+    wrote the additional proofs, integrated the earlier constructions and
+    ported the proofs to Lean 4.35.0.
 
 fidelity:
   divergences: >-
-    The statements follow the five-author revision. Lean indexes vectors from
-    zero and uses b.proj N for the first N terms. Theorem 1.8 therefore uses
-    n + 1 and log(n + 2). Theorem 1.5 uses complex Lᵖ spaces. Theorems 1.3 and
-    1.7 share the shifts across the two scalar fields. The proofs use a uniform
-    lattice construction for the reflexive range and dyadic Haar projections
-    in the Hilbert case. The quasi-greedy assertion excludes p = 2.
+    The scope is the ten statements in Results/results.tex and Results/results.pdf.
+    Theorem 1.5 concerns complex Lᵖ spaces and permits different shifts at
+    different exponents. Theorems 1.3 and 1.7 use the same shifts over both
+    fields. Theorem 1.6 makes no claim at p = 2. In Theorem 1.8, Lean uses
+    n + 1 for the positive projection index and hence log(n + 2). Theorem
+    1.9 uses the bilinear pairing and takes the real parts of the coefficient
+    functions in the sign assertions. For a non-negative generator these
+    functions are real almost everywhere, as proved in Lean_Code/Update/Dual.lean.
+    Corollary 1.10 uses the norm topology of the real space and the relative
+    topology of its non-negative cone. The proof uses a uniform lattice
+    argument and, for the Hilbert space construction, weighted Haar projections.
 
 review:
   status: "agent-reviewed"
   notes: >-
-    The revised statements were compared with the ten numbered results in
-    the manuscript and with the self-contained account in Results/results.pdf.
-    The author verification recorded for the earlier submission covered its
-    original statements. No new human review is claimed for this revision.
+    Codex agents compared the ten Lean statements with the revised manuscript
+    and checked the correspondence between the theorem numbers, Lean names
+    and the two files in Results. The author verification reported for the
+    first registered version covered the earlier statements only.
